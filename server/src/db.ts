@@ -125,7 +125,12 @@ export class MetadataStore {
   async init(): Promise<void> {
     const dbUrl = this.options?.databaseUrl ?? process.env.DATABASE_URL;
     if (dbUrl && dbUrl.trim().length > 0) {
-      this.pg = new Pool({ connectionString: dbUrl, max: 10 });
+      const isLocal = dbUrl.includes('localhost') || dbUrl.includes('127.0.0.1');
+      this.pg = new Pool({
+        connectionString: dbUrl,
+        max: 10,
+        ssl: isLocal ? undefined : { rejectUnauthorized: false },
+      });
       await this.pg.query(POSTGRES_DDL);
       return;
     }
