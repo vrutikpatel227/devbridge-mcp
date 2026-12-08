@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.next/
+data/
+*.db
+*.log
+.env
+.env.local

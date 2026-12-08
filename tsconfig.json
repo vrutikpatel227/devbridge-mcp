@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@devbridge/agent": ["agent/src/index.ts"],
+      "@devbridge/server": ["server/src/index.ts"]
+    }
+  },
+  "include": ["agent/src/**/*.ts", "server/src/**/*.ts", "tests/**/*.ts"]
+}

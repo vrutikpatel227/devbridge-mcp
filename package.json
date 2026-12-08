@@ -1,0 +1,29 @@
+{
+  "name": "devbridge-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DevBridge MCP — One PowerShell Command. Any AI. Your Full Dev Machine.",
+  "packageManager": "pnpm@10.6.5",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @devbridge/agent build && pnpm --filter @devbridge/server build",
+    "build:dashboard": "pnpm --filter @devbridge/dashboard build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:server": "pnpm --filter @devbridge/server dev",
+    "dev:dashboard": "pnpm --filter @devbridge/dashboard dev",
+    "start:server": "pnpm --filter @devbridge/server start",
+    "start:dashboard": "pnpm --filter @devbridge/dashboard start"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

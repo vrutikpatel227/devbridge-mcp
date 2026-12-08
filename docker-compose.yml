@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: devbridge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-db-password}
+      POSTGRES_DB: devbridge
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devbridge"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4000
+      PUBLIC_URL: ${PUBLIC_URL:-https://mcp.yourdomain.com}
+      DATABASE_URL: postgresql://devbridge:${POSTGRES_PASSWORD:-change-me-db-password}@postgres:5432/devbridge
+      JWT_SECRET: ${JWT_SECRET:-replace-with-64-char-production-secret}
+    ports:
+      - "4000:4000"
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    restart: unless-stopped
+    depends_on:
+      - server
+    environment:
+      NEXT_PUBLIC_SERVER_URL: ${PUBLIC_URL:-http://127.0.0.1:4000}
+    ports:
+      - "3000:3000"
+
+volumes:
+  pg_data:
