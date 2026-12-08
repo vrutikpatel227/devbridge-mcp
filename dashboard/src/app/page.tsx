@@ -1256,62 +1256,148 @@ export default function DevBridgeDashboard() {
           </div>
         )}
 
-        {/* TAB 5: SETUP GUIDE (PROFESSIONAL CUT-TO-CUT) */}
+        {/* TAB 5: COMPLETE SETUP GUIDE (ONLINE + LOCALHOST + HOW IT WORKS) */}
         {tab === 'guide' && (
           <div className="space-y-6">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 mb-2">
-                60-SECOND QUICKSTART
-              </span>
-              <h1 className="text-2xl font-bold tracking-tight text-white">Setup Guide (Cut-to-Cut)</h1>
-              <p className="text-sm text-slate-400 mt-1">
-                Follow these exact 4 steps to connect your Windows PC to ChatGPT, Claude, or Cursor.
-              </p>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 mb-2">
+                  COMPLETE A-TO-Z DOCUMENTATION
+                </span>
+                <h1 className="text-2xl font-bold tracking-tight text-white">Setup Guide — Online &amp; Localhost</h1>
+                <p className="text-sm text-slate-400 mt-1">
+                  Kaise kaam karta hai, Online (Render) par kaise chalayein, aur Localhost par Cloudflare Tunnel ke saath kaise use karein — sab step-by-step.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setTab('pc')}
+                  className="rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20 transition"
+                >
+                  1. Connect PC →
+                </button>
+                <button
+                  onClick={() => setTab('ai')}
+                  className="rounded-xl border border-indigo-500/35 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-200 hover:bg-indigo-500/20 transition"
+                >
+                  2. Connect AI →
+                </button>
+              </div>
             </div>
 
+            {/* Architecture Overview Card */}
+            <div className="rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-[#0b1326] via-[#090e1c] to-[#081219] p-5 space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-cyan-300">How DevBridge MCP Works (Architecture)</div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div className="rounded-xl border border-indigo-500/30 bg-[#070b15] p-3.5 space-y-1">
+                  <div className="font-bold text-indigo-300">1. AI Client (ChatGPT / Claude / Cursor)</div>
+                  <p className="text-slate-400 leading-relaxed">
+                    Aap AI ko prompt dete ho (e.g. <em>&quot;Create folder Demo on Desktop&quot;</em>). AI aapke MCP URL (<code className="text-cyan-300">/mcp/c/&lt;key&gt;</code>) par JSON-RPC call bhejta hai.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-cyan-500/30 bg-[#070b15] p-3.5 space-y-1">
+                  <div className="font-bold text-cyan-300">2. DevBridge Relay Server</div>
+                  <p className="text-slate-400 leading-relaxed">
+                    Server key verify karta hai, <strong>Safety Guard</strong> check karta hai, token count database mein save karta hai, aur request ko WebSocket (<code className="text-emerald-300">/ws/agent</code>) se aapke PC par bhejta hai.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-emerald-500/30 bg-[#070b15] p-3.5 space-y-1">
+                  <div className="font-bold text-emerald-300">3. Windows PowerShell Agent</div>
+                  <p className="text-slate-400 leading-relaxed">
+                    Aapke PC par chal raha PowerShell agent command locally execute karta hai aur result wapas AI + <strong>3. Live Terminal</strong> mein stream karta hai. Files PC par hi rehti hain.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Online vs Localhost Comparison */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="rounded-2xl border border-emerald-500/30 bg-[#0a131c] p-5 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold text-emerald-300">Option A: Online Mode (Recommended)</span>
+                  <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">NO TUNNEL NEEDED</span>
+                </div>
+                <ul className="space-y-1.5 text-xs text-slate-300 list-disc list-inside">
+                  <li>Dashboard URL permanent hota hai (e.g. <code className="text-cyan-300">https://devbridge-mcp.onrender.com</code>).</li>
+                  <li><strong>2. Connect AI</strong> mein mila MCP URL kabhi change nahi hota.</li>
+                  <li>Cloudflare Tunnel start karne ki koi zarurat nahi padti.</li>
+                  <li>Database (Supabase Postgres) mein accounts &amp; tokens permanently save rehte hain.</li>
+                </ul>
+              </div>
+
+              <div className="rounded-2xl border border-amber-500/30 bg-[#0d111c] p-5 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold text-amber-300">Option B: Localhost Mode</span>
+                  <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[10px] font-bold text-amber-300">CLOUDFLARE TUNNEL</span>
+                </div>
+                <ul className="space-y-1.5 text-xs text-slate-300 list-disc list-inside">
+                  <li>Local PC par server <code className="text-cyan-300">http://127.0.0.1:4000</code> par chalta hai.</li>
+                  <li><strong>Cursor / Local MCP</strong> direct <code className="text-cyan-300">http://127.0.0.1:4000/mcp/c/...</code> se connect ho sakta hai.</li>
+                  <li><strong>ChatGPT Web</strong> ko public HTTPS chahiye hota hai, isliye <strong>2. Connect AI → Start Cloudflare Tunnel</strong> dabana zaroori hai.</li>
+                  <li>Har server restart par free <code className="text-amber-300">trycloudflare.com</code> URL naya milta hai — usko ChatGPT mein update karna hota hai.</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Step-by-Step Guide (1 to 6) */}
             <div className="grid grid-cols-1 gap-4">
               <div className="rounded-2xl border border-slate-800 bg-[#0b101d]/90 p-5 space-y-2">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500/20 text-xs font-bold text-cyan-300">1</span>
-                  <h2 className="text-sm font-bold text-white">Run Your Permanent PowerShell Command</h2>
+                  <h2 className="text-sm font-bold text-white">Start Your Permanent PowerShell Agent</h2>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed pl-8">
-                  Open <strong>1. Connect PC</strong>, copy your permanent 1-line command, and paste it in <strong>Windows PowerShell</strong>. Keep that PowerShell window open. Next time after <code className="text-cyan-300">Ctrl+C</code>, paste the exact same command — no re-pairing needed.
-                </p>
+                <div className="text-xs text-slate-300 leading-relaxed pl-8 space-y-1.5">
+                  <p>Open <strong>1. Connect PC</strong> → aapke email ka <strong>Permanent 1-Line PowerShell Command</strong> automatically dikhega. Usse copy karke <strong>Windows PowerShell</strong> mein paste &amp; Enter karo.</p>
+                  <code className="block rounded-lg border border-slate-800 bg-[#050812] p-2.5 font-mono text-[11px] text-cyan-300">
+                    irm &quot;{serverUrl}/connect.ps1?token=&lt;your-permanent-token&gt;&quot; | iex
+                  </code>
+                  <p className="text-slate-400">Jab <strong className="text-emerald-400">● ONLINE</strong> dikhe to window khuli rakho. Agar <code className="text-cyan-300">Ctrl+C</code> se band karo, to agli baar wahi same command paste kar dena.</p>
+                </div>
               </div>
 
               <div className="rounded-2xl border border-slate-800 bg-[#0b101d]/90 p-5 space-y-2">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-500/20 text-xs font-bold text-indigo-300">2</span>
-                  <h2 className="text-sm font-bold text-white">Generate an MCP Key (and Tunnel if on Localhost)</h2>
+                  <h2 className="text-sm font-bold text-white">Create an MCP Key (Online vs Localhost)</h2>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed pl-8">
-                  Open <strong>2. Connect AI</strong> → click <strong>Create MCP Key</strong>.
-                  <br />• <strong>On Localhost:</strong> Click <strong>Start Cloudflare Tunnel</strong> so ChatGPT gets a public <code className="text-emerald-300">https://...trycloudflare.com/mcp/c/...</code> URL.
-                  <br />• <strong>When Hosted Online:</strong> Your live domain works directly without any tunnel.
-                </p>
+                <div className="text-xs text-slate-300 leading-relaxed pl-8 space-y-1">
+                  <div>Open <strong>2. Connect AI</strong> → label daalo (e.g. <code>ChatGPT</code>) → apna PC select karke <strong>Create MCP Key</strong> par click karo.</div>
+                  <div>• <strong>Online (Render / Domain):</strong> Direct <code className="text-cyan-300">https://.../mcp/c/&lt;key&gt;</code> copy karo (Tunnel ki zarurat nahi).</div>
+                  <div>• <strong>Localhost (for ChatGPT):</strong> Pehle <strong>Start Cloudflare Tunnel</strong> par click karo, phir jo <code className="text-emerald-300">https://...trycloudflare.com/mcp/c/&lt;key&gt;</code> URL bane wo copy karo.</div>
+                </div>
               </div>
 
               <div className="rounded-2xl border border-slate-800 bg-[#0b101d]/90 p-5 space-y-2">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-xs font-bold text-emerald-300">3</span>
-                  <h2 className="text-sm font-bold text-white">Connect ChatGPT / Claude / Cursor</h2>
+                  <h2 className="text-sm font-bold text-white">Connect Any AI Chatbot (Universal MCP)</h2>
                 </div>
-                <div className="text-xs text-slate-300 leading-relaxed pl-8 space-y-1.5">
-                  <div><strong>ChatGPT:</strong> <span className="text-slate-400">Settings → Apps &amp; Connectors → Developer mode ON → Create as a plugin</span></div>
-                  <div>• <strong>Server URL:</strong> Paste the MCP URL from Step 2</div>
-                  <div>• <strong>Authentication:</strong> Select <strong className="text-emerald-400">No authentication</strong> (the key inside <code className="text-cyan-300">/mcp/c/&lt;key&gt;</code> authenticates securely)</div>
+                <div className="text-xs text-slate-300 leading-relaxed pl-8 space-y-2">
+                  <div><strong>ChatGPT:</strong> <span className="text-slate-400">Settings → Apps &amp; Connectors → Developer mode ON → Create as a plugin</span> → Server URL paste karo → Authentication = <strong className="text-emerald-400">No authentication</strong>.</div>
+                  <div><strong>Claude / Cursor / Windsurf / Cline:</strong> Streamable HTTP MCP URL mein direct <code className="text-cyan-300">/mcp/c/&lt;key&gt;</code> paste karo, ya <code className="text-cyan-300">/mcp</code> endpoint par header <code className="text-indigo-300">Authorization: Bearer &lt;raw-key&gt;</code> use karo.</div>
                 </div>
               </div>
 
               <div className="rounded-2xl border border-slate-800 bg-[#0b101d]/90 p-5 space-y-2">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500/20 text-xs font-bold text-amber-300">4</span>
-                  <h2 className="text-sm font-bold text-white">Test &amp; Monitor Live</h2>
+                  <h2 className="text-sm font-bold text-white">Safety Guard (1-Click Approve / Reject) &amp; Scope</h2>
+                </div>
+                <div className="text-xs text-slate-300 leading-relaxed pl-8 space-y-1">
+                  <div>• Jab AI <code className="text-amber-300">delete_file</code>, <code className="text-amber-300">stop_process</code>, ya destructive shell commands (<code className="text-amber-300">rm</code>, <code className="text-amber-300">del</code>, <code className="text-amber-300">taskkill</code>) chalayega, to Dashboard ke top par turant <strong>Approve &amp; Run / Reject</strong> alert aayega.</div>
+                  <div>• Sidebar se aap <strong>Safety Guard (ON/OFF)</strong> toggle kar sakte ho, aur <strong>1. Connect PC</strong> mein <strong>Full PC</strong> vs <strong>Workspace</strong> scope switch kar sakte ho.</div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-800 bg-[#0b101d]/90 p-5 space-y-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-500/20 text-xs font-bold text-purple-300">5</span>
+                  <h2 className="text-sm font-bold text-white">Monitor Live Terminal &amp; Monthly Token Usage</h2>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed pl-8">
-                  Ask ChatGPT: <em className="text-cyan-200">&quot;Create a folder Demo on my Desktop and write hello.txt inside it.&quot;</em>
-                  <br />Open <strong>3. Live Terminal</strong> (or check your PowerShell window) to see live args, output, and execution time.
+                  ChatGPT se bolo: <em className="text-cyan-200">&quot;Create a folder Demo on my Desktop and write hello.txt inside it.&quot;</em>
+                  <br />• <strong>3. Live Terminal</strong> mein har command, args, output, aur latency (ms) live dikhega.
+                  <br />• <strong>4. Token Usage</strong> mein aapke account ke daily &amp; monthly tokens ka graph automatically update hota rahega.
                 </p>
               </div>
             </div>
