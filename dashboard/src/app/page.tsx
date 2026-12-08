@@ -730,6 +730,13 @@ export default function DevBridgeDashboard() {
             </div>
           </div>
         </section>
+
+        <footer className="border-t border-slate-800/80 bg-[#050711]/90 py-6 text-center text-xs text-slate-400">
+          <div className="mx-auto max-w-7xl px-6 flex flex-wrap items-center justify-between gap-3">
+            <span>DevBridge MCP — Universal Remote AI Workstation</span>
+            <span className="font-semibold text-cyan-300">Developed by Vrutik Patel • © 2026</span>
+          </div>
+        </footer>
       </div>
     );
   }
@@ -809,6 +816,9 @@ export default function DevBridgeDashboard() {
           >
             <LogOut className="h-3.5 w-3.5" /> Sign Out
           </button>
+          <div className="text-center text-[10px] text-slate-500 pt-0.5">
+            Developed by <span className="text-cyan-300 font-semibold">Vrutik Patel</span>
+          </div>
         </div>
       </aside>
 
