@@ -1266,7 +1266,7 @@ export default function DevBridgeDashboard() {
                 </span>
                 <h1 className="text-2xl font-bold tracking-tight text-white">Setup Guide — Online &amp; Localhost</h1>
                 <p className="text-sm text-slate-400 mt-1">
-                  Kaise kaam karta hai, Online (Render) par kaise chalayein, aur Localhost par Cloudflare Tunnel ke saath kaise use karein — sab step-by-step.
+                  Learn how DevBridge MCP works under the hood and follow the step-by-step setup for both Online (Render) and Localhost (Cloudflare Tunnel).
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -1292,19 +1292,19 @@ export default function DevBridgeDashboard() {
                 <div className="rounded-xl border border-indigo-500/30 bg-[#070b15] p-3.5 space-y-1">
                   <div className="font-bold text-indigo-300">1. AI Client (ChatGPT / Claude / Cursor)</div>
                   <p className="text-slate-400 leading-relaxed">
-                    Aap AI ko prompt dete ho (e.g. <em>&quot;Create folder Demo on Desktop&quot;</em>). AI aapke MCP URL (<code className="text-cyan-300">/mcp/c/&lt;key&gt;</code>) par JSON-RPC call bhejta hai.
+                    You send a prompt (e.g. <em>&quot;Create folder Demo on Desktop&quot;</em>). The AI client sends a JSON-RPC tool request to your MCP URL (<code className="text-cyan-300">/mcp/c/&lt;key&gt;</code>).
                   </p>
                 </div>
                 <div className="rounded-xl border border-cyan-500/30 bg-[#070b15] p-3.5 space-y-1">
                   <div className="font-bold text-cyan-300">2. DevBridge Relay Server</div>
                   <p className="text-slate-400 leading-relaxed">
-                    Server key verify karta hai, <strong>Safety Guard</strong> check karta hai, token count database mein save karta hai, aur request ko WebSocket (<code className="text-emerald-300">/ws/agent</code>) se aapke PC par bhejta hai.
+                    The server verifies your MCP key, checks the <strong>Safety Guard</strong>, records token usage in Postgres, and forwards the request over WebSocket (<code className="text-emerald-300">/ws/agent</code>) to your PC.
                   </p>
                 </div>
                 <div className="rounded-xl border border-emerald-500/30 bg-[#070b15] p-3.5 space-y-1">
                   <div className="font-bold text-emerald-300">3. Windows PowerShell Agent</div>
                   <p className="text-slate-400 leading-relaxed">
-                    Aapke PC par chal raha PowerShell agent command locally execute karta hai aur result wapas AI + <strong>3. Live Terminal</strong> mein stream karta hai. Files PC par hi rehti hain.
+                    The PowerShell agent running on your PC executes the command locally and streams the output back to the AI and <strong>3. Live Terminal</strong>. Your files never leave your PC.
                   </p>
                 </div>
               </div>
@@ -1318,10 +1318,10 @@ export default function DevBridgeDashboard() {
                   <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">NO TUNNEL NEEDED</span>
                 </div>
                 <ul className="space-y-1.5 text-xs text-slate-300 list-disc list-inside">
-                  <li>Dashboard URL permanent hota hai (e.g. <code className="text-cyan-300">https://devbridge-mcp.onrender.com</code>).</li>
-                  <li><strong>2. Connect AI</strong> mein mila MCP URL kabhi change nahi hota.</li>
-                  <li>Cloudflare Tunnel start karne ki koi zarurat nahi padti.</li>
-                  <li>Database (Supabase Postgres) mein accounts &amp; tokens permanently save rehte hain.</li>
+                  <li>Your Dashboard URL is permanent (e.g. <code className="text-cyan-300">https://devbridge-mcp.onrender.com</code>).</li>
+                  <li>Your MCP URL in <strong>2. Connect AI</strong> never changes across restarts.</li>
+                  <li>No Cloudflare Tunnel is required for ChatGPT or any cloud AI.</li>
+                  <li>Accounts, keys, and monthly token usage persist in Supabase PostgreSQL.</li>
                 </ul>
               </div>
 
@@ -1331,15 +1331,15 @@ export default function DevBridgeDashboard() {
                   <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[10px] font-bold text-amber-300">CLOUDFLARE TUNNEL</span>
                 </div>
                 <ul className="space-y-1.5 text-xs text-slate-300 list-disc list-inside">
-                  <li>Local PC par server <code className="text-cyan-300">http://127.0.0.1:4000</code> par chalta hai.</li>
-                  <li><strong>Cursor / Local MCP</strong> direct <code className="text-cyan-300">http://127.0.0.1:4000/mcp/c/...</code> se connect ho sakta hai.</li>
-                  <li><strong>ChatGPT Web</strong> ko public HTTPS chahiye hota hai, isliye <strong>2. Connect AI → Start Cloudflare Tunnel</strong> dabana zaroori hai.</li>
-                  <li>Har server restart par free <code className="text-amber-300">trycloudflare.com</code> URL naya milta hai — usko ChatGPT mein update karna hota hai.</li>
+                  <li>Runs locally on <code className="text-cyan-300">http://127.0.0.1:4000</code>.</li>
+                  <li><strong>Cursor / Local MCP clients</strong> can connect directly to <code className="text-cyan-300">http://127.0.0.1:4000/mcp/c/...</code>.</li>
+                  <li><strong>ChatGPT Web</strong> requires a public HTTPS URL, so click <strong>2. Connect AI → Start Cloudflare Tunnel</strong>.</li>
+                  <li>Each tunnel restart generates a new <code className="text-amber-300">trycloudflare.com</code> URL — update it in ChatGPT if restarted.</li>
                 </ul>
               </div>
             </div>
 
-            {/* Step-by-Step Guide (1 to 6) */}
+            {/* Step-by-Step Guide (1 to 5) */}
             <div className="grid grid-cols-1 gap-4">
               <div className="rounded-2xl border border-slate-800 bg-[#0b101d]/90 p-5 space-y-2">
                 <div className="flex items-center gap-2.5">
@@ -1347,11 +1347,11 @@ export default function DevBridgeDashboard() {
                   <h2 className="text-sm font-bold text-white">Start Your Permanent PowerShell Agent</h2>
                 </div>
                 <div className="text-xs text-slate-300 leading-relaxed pl-8 space-y-1.5">
-                  <p>Open <strong>1. Connect PC</strong> → aapke email ka <strong>Permanent 1-Line PowerShell Command</strong> automatically dikhega. Usse copy karke <strong>Windows PowerShell</strong> mein paste &amp; Enter karo.</p>
+                  <p>Open <strong>1. Connect PC</strong> — your email&apos;s <strong>Permanent 1-Line PowerShell Command</strong> is shown automatically. Copy it and run it in <strong>Windows PowerShell</strong>.</p>
                   <code className="block rounded-lg border border-slate-800 bg-[#050812] p-2.5 font-mono text-[11px] text-cyan-300">
                     irm &quot;{serverUrl}/connect.ps1?token=&lt;your-permanent-token&gt;&quot; | iex
                   </code>
-                  <p className="text-slate-400">Jab <strong className="text-emerald-400">● ONLINE</strong> dikhe to window khuli rakho. Agar <code className="text-cyan-300">Ctrl+C</code> se band karo, to agli baar wahi same command paste kar dena.</p>
+                  <p className="text-slate-400">Keep the PowerShell window open once you see <strong className="text-emerald-400">● ONLINE</strong>. After stopping with <code className="text-cyan-300">Ctrl+C</code>, reuse the exact same command next time.</p>
                 </div>
               </div>
 
@@ -1361,9 +1361,9 @@ export default function DevBridgeDashboard() {
                   <h2 className="text-sm font-bold text-white">Create an MCP Key (Online vs Localhost)</h2>
                 </div>
                 <div className="text-xs text-slate-300 leading-relaxed pl-8 space-y-1">
-                  <div>Open <strong>2. Connect AI</strong> → label daalo (e.g. <code>ChatGPT</code>) → apna PC select karke <strong>Create MCP Key</strong> par click karo.</div>
-                  <div>• <strong>Online (Render / Domain):</strong> Direct <code className="text-cyan-300">https://.../mcp/c/&lt;key&gt;</code> copy karo (Tunnel ki zarurat nahi).</div>
-                  <div>• <strong>Localhost (for ChatGPT):</strong> Pehle <strong>Start Cloudflare Tunnel</strong> par click karo, phir jo <code className="text-emerald-300">https://...trycloudflare.com/mcp/c/&lt;key&gt;</code> URL bane wo copy karo.</div>
+                  <div>Open <strong>2. Connect AI</strong> → enter a label (e.g. <code>ChatGPT</code>) → select your PC and click <strong>Create MCP Key</strong>.</div>
+                  <div>• <strong>Online (Render / Domain):</strong> Copy <code className="text-cyan-300">https://.../mcp/c/&lt;key&gt;</code> directly (no tunnel needed).</div>
+                  <div>• <strong>Localhost (for ChatGPT):</strong> Click <strong>Start Cloudflare Tunnel</strong> first, then copy the generated <code className="text-emerald-300">https://...trycloudflare.com/mcp/c/&lt;key&gt;</code> URL.</div>
                 </div>
               </div>
 
@@ -1373,8 +1373,8 @@ export default function DevBridgeDashboard() {
                   <h2 className="text-sm font-bold text-white">Connect Any AI Chatbot (Universal MCP)</h2>
                 </div>
                 <div className="text-xs text-slate-300 leading-relaxed pl-8 space-y-2">
-                  <div><strong>ChatGPT:</strong> <span className="text-slate-400">Settings → Apps &amp; Connectors → Developer mode ON → Create as a plugin</span> → Server URL paste karo → Authentication = <strong className="text-emerald-400">No authentication</strong>.</div>
-                  <div><strong>Claude / Cursor / Windsurf / Cline:</strong> Streamable HTTP MCP URL mein direct <code className="text-cyan-300">/mcp/c/&lt;key&gt;</code> paste karo, ya <code className="text-cyan-300">/mcp</code> endpoint par header <code className="text-indigo-300">Authorization: Bearer &lt;raw-key&gt;</code> use karo.</div>
+                  <div><strong>ChatGPT:</strong> <span className="text-slate-400">Settings → Apps &amp; Connectors → Developer mode ON → Create as a plugin</span> → paste Server URL → set Authentication to <strong className="text-emerald-400">No authentication</strong>.</div>
+                  <div><strong>Claude / Cursor / Windsurf / Cline:</strong> Paste <code className="text-cyan-300">/mcp/c/&lt;key&gt;</code> as a Streamable HTTP MCP URL, or connect to <code className="text-cyan-300">/mcp</code> with header <code className="text-indigo-300">Authorization: Bearer &lt;raw-key&gt;</code>.</div>
                 </div>
               </div>
 
@@ -1384,8 +1384,8 @@ export default function DevBridgeDashboard() {
                   <h2 className="text-sm font-bold text-white">Safety Guard (1-Click Approve / Reject) &amp; Scope</h2>
                 </div>
                 <div className="text-xs text-slate-300 leading-relaxed pl-8 space-y-1">
-                  <div>• Jab AI <code className="text-amber-300">delete_file</code>, <code className="text-amber-300">stop_process</code>, ya destructive shell commands (<code className="text-amber-300">rm</code>, <code className="text-amber-300">del</code>, <code className="text-amber-300">taskkill</code>) chalayega, to Dashboard ke top par turant <strong>Approve &amp; Run / Reject</strong> alert aayega.</div>
-                  <div>• Sidebar se aap <strong>Safety Guard (ON/OFF)</strong> toggle kar sakte ho, aur <strong>1. Connect PC</strong> mein <strong>Full PC</strong> vs <strong>Workspace</strong> scope switch kar sakte ho.</div>
+                  <div>• Whenever an AI attempts <code className="text-amber-300">delete_file</code>, <code className="text-amber-300">stop_process</code>, or destructive shell commands (<code className="text-amber-300">rm</code>, <code className="text-amber-300">del</code>, <code className="text-amber-300">taskkill</code>), an <strong>Approve &amp; Run / Reject</strong> alert appears at the top of the Dashboard.</div>
+                  <div>• Toggle <strong>Safety Guard (ON/OFF)</strong> anytime from the sidebar, and switch between <strong>Full PC</strong> and <strong>Workspace</strong> access scope in <strong>1. Connect PC</strong>.</div>
                 </div>
               </div>
 
@@ -1395,9 +1395,9 @@ export default function DevBridgeDashboard() {
                   <h2 className="text-sm font-bold text-white">Monitor Live Terminal &amp; Monthly Token Usage</h2>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed pl-8">
-                  ChatGPT se bolo: <em className="text-cyan-200">&quot;Create a folder Demo on my Desktop and write hello.txt inside it.&quot;</em>
-                  <br />• <strong>3. Live Terminal</strong> mein har command, args, output, aur latency (ms) live dikhega.
-                  <br />• <strong>4. Token Usage</strong> mein aapke account ke daily &amp; monthly tokens ka graph automatically update hota rahega.
+                  Prompt ChatGPT: <em className="text-cyan-200">&quot;Create a folder Demo on my Desktop and write hello.txt inside it.&quot;</em>
+                  <br />• <strong>3. Live Terminal</strong> streams every tool call, arguments, output, and latency (ms) in real time.
+                  <br />• <strong>4. Token Usage</strong> updates your per-account daily and monthly token graph automatically.
                 </p>
               </div>
             </div>
