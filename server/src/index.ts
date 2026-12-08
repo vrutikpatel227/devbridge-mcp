@@ -574,6 +574,11 @@ export class DevBridgeServer {
         return;
       }
 
+      // Serve static exported Next.js dashboard if present (for unified 1-service deployment)
+      if (req.method === 'GET' && !pathname.startsWith('/api/') && this.tryServeDashboard(pathname, res)) {
+        return;
+      }
+
       // Authenticated routes
       const claims = this.requireAuth(req);
 
@@ -974,6 +979,41 @@ export class DevBridgeServer {
       this.tunnelProc = null;
     }
     this.tunnelState = { running: false, publicUrl: null };
+  }
+
+  private tryServeDashboard(pathname: string, res: http.ServerResponse): boolean {
+    const outDir = path.resolve(import.meta.dirname, '..', '..', 'dashboard', 'out');
+    if (!fs.existsSync(outDir)) return false;
+
+    const cleanPath = decodeURIComponent(pathname).replace(/^\/+/, '');
+    const candidate = cleanPath === '' ? path.join(outDir, 'index.html') : path.resolve(outDir, cleanPath);
+    if (!candidate.startsWith(outDir)) return false;
+
+    let filePath = candidate;
+    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+      filePath = path.join(filePath, 'index.html');
+    } else if (!fs.existsSync(filePath) && !path.extname(cleanPath)) {
+      const htmlAlt = `${candidate}.html`;
+      filePath = fs.existsSync(htmlAlt) ? htmlAlt : path.join(outDir, 'index.html');
+    }
+
+    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return false;
+
+    const ext = path.extname(filePath).toLowerCase();
+    const mime: Record<string, string> = {
+      '.html': 'text/html; charset=utf-8',
+      '.js': 'application/javascript; charset=utf-8',
+      '.css': 'text/css; charset=utf-8',
+      '.json': 'application/json; charset=utf-8',
+      '.svg': 'image/svg+xml',
+      '.png': 'image/png',
+      '.ico': 'image/x-icon',
+      '.txt': 'text/plain; charset=utf-8',
+      '.woff2': 'font/woff2',
+    };
+    res.writeHead(200, { 'Content-Type': mime[ext] ?? 'application/octet-stream' });
+    fs.createReadStream(filePath).pipe(res);
+    return true;
   }
 
   private requireAuth(req: http.IncomingMessage) {

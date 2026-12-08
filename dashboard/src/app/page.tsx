@@ -83,7 +83,7 @@ interface PendingApprovalItem {
 }
 
 export default function DevBridgeDashboard() {
-  const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL ?? 'http://127.0.0.1:4000';
+  const [serverUrl, setServerUrl] = useState<string>(process.env.NEXT_PUBLIC_SERVER_URL ?? 'http://127.0.0.1:4000');
 
   const [token, setToken] = useState<string>('');
   const [userEmail, setUserEmail] = useState<string>('');
@@ -128,6 +128,9 @@ export default function DevBridgeDashboard() {
   }, [token]);
 
   useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_SERVER_URL && window.location.port !== '3000') {
+      setServerUrl(window.location.origin);
+    }
     const saved = window.localStorage.getItem('devbridge_jwt');
     const savedEmail = window.localStorage.getItem('devbridge_email');
     if (saved) setToken(saved);
