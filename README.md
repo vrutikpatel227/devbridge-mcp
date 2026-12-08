@@ -2,9 +2,11 @@
 
 *One Permanent PowerShell Command. Any AI Chatbot. Your Full Dev Machine.*
 
+🚀 **Live Demo & Dashboard:** **[https://devbridge-mcp.onrender.com/](https://devbridge-mcp.onrender.com/)**
+
 A clean, production-ready Universal Model Context Protocol (MCP) platform inspired by Desktop Commander Remote:
 
-1. **Developer logs into Dashboard** (live on Render/domain or `http://127.0.0.1:4000` locally).
+1. **Developer logs into Dashboard** ([https://devbridge-mcp.onrender.com/](https://devbridge-mcp.onrender.com/) online or `http://127.0.0.1:4000` locally).
 2. **Copies 1 permanent PowerShell command** (`irm ".../connect.ps1?token=..." | iex`) tied to their email — paste it into Windows PowerShell and reuse the exact same command every time after `Ctrl+C`.
 3. **Connects any MCP-compatible AI** (**ChatGPT, Claude, Cursor, Windsurf, Cline, Custom Agents**) via `https://.../mcp/c/<key>` (or `/mcp` with Bearer auth) to execute file edits (`edit_block`), folder creation, search, interactive terminals, and full-PC developer operations live!
 
@@ -54,6 +56,6 @@ Open `http://127.0.0.1:4000` in your browser (the unified server serves both the
 
 ---
 
-## Documentation
+## QA Verification
 
-- Full 5-page visual guide included in the repository: [`DevBridge-MCP-Complete-Guide.pdf`](DevBridge-MCP-Complete-Guide.pdf)
+- Full A-to-Z test results: [`TEST_REPORT.md`](TEST_REPORT.md) (**15 / 15 PASS — Production Ready**)
