@@ -592,56 +592,119 @@ export default function DevBridgeDashboard() {
           </div>
         </section>
 
-        {/* How It Works + Animated Architecture Pipeline */}
+        {/* How It Works + Synchronized Animated Architecture Pipeline */}
         <section id="how-it-works" className="mx-auto max-w-7xl px-6 py-10 pb-16 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-2xl font-bold text-white">How DevBridge MCP Works</h2>
-            <p className="text-sm text-slate-400">Real-time encrypted bridge between Cloud AI and your local Windows machine.</p>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-0.5 text-[11px] font-bold text-cyan-300">
+              LIVE REQUEST LIFECYCLE
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">How DevBridge MCP Works</h2>
+            <p className="text-sm text-slate-400">
+              Watch how a single prompt in ChatGPT, Claude, or Cursor executes directly on your Windows PowerShell terminal in milliseconds.
+            </p>
           </div>
 
-          {/* Animated 3-Node Live Data Flow Pipeline */}
-          <div className="rounded-2xl border border-slate-800/90 bg-[#080d1a]/90 p-6 md:p-8 shadow-2xl">
+          {/* Interactive Synchronized 3-Node Pipeline */}
+          <div className="rounded-2xl border border-slate-800/90 bg-[#070c19]/95 p-6 md:p-8 shadow-2xl space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-5 items-center gap-4">
-              {/* Node 1 */}
-              <div className="rounded-2xl border border-indigo-500/35 bg-[#0c1326] p-4 text-center space-y-1.5 hover:-translate-y-1 transition duration-300">
+              {/* Node 1: AI Chatbot */}
+              <div
+                onClick={() => setDemoStep(0)}
+                className={`cursor-pointer rounded-2xl border p-4 text-center space-y-1.5 transition duration-500 ${
+                  demoStep === 0
+                    ? 'border-indigo-400 bg-indigo-500/20 shadow-[0_0_32px_rgba(129,140,248,0.28)] scale-[1.03]'
+                    : 'border-indigo-500/30 bg-[#0c1326] hover:-translate-y-1'
+                }`}
+              >
                 <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300">
-                  <Globe className="h-5 w-5" />
+                  <Globe className={`h-5 w-5 ${demoStep === 0 ? 'animate-bounce' : ''}`} />
                 </div>
-                <div className="text-xs font-bold text-white">ChatGPT / Claude</div>
-                <div className="text-[11px] text-slate-400">Sends MCP tool call</div>
+                <div className="text-xs font-bold text-white">1. Any AI Chatbot</div>
+                <div className="text-[11px] text-slate-300">ChatGPT / Claude / Cursor</div>
+                <div className="text-[10px] font-mono text-indigo-300">POST /mcp/c/:key</div>
               </div>
 
-              {/* Animated Beam 1 */}
-              <div className="hidden md:flex items-center justify-center">
-                <div className="relative h-1 w-full rounded-full bg-slate-800 overflow-hidden">
-                  <div className="animate-flow-packet absolute top-1/2 -translate-y-1/2 h-2.5 w-3.5 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
+              {/* Animated Bidirectional Beam 1 */}
+              <div className="hidden md:flex flex-col items-center justify-center gap-2">
+                <span className="font-mono text-[10px] text-cyan-300/90">HTTPS MCP →</span>
+                <div className="relative h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div className="animate-flow-packet absolute top-1/2 -translate-y-1/2 h-2.5 w-4 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.95)]" />
                 </div>
+                <div className="relative h-1 w-full rounded-full bg-slate-800/80 overflow-hidden">
+                  <div className="animate-flow-return absolute top-1/2 -translate-y-1/2 h-2 w-3 rounded-full bg-indigo-400 shadow-[0_0_10px_rgba(129,140,248,0.9)]" />
+                </div>
+                <span className="font-mono text-[10px] text-indigo-300/80">← JSON Result</span>
               </div>
 
-              {/* Node 2 */}
-              <div className="rounded-2xl border border-cyan-500/40 bg-gradient-to-b from-[#0d192e] to-[#091120] p-4 text-center space-y-1.5 shadow-[0_0_30px_rgba(6,182,212,0.12)] hover:-translate-y-1 transition duration-300">
+              {/* Node 2: DevBridge Relay */}
+              <div
+                onClick={() => setDemoStep(1)}
+                className={`cursor-pointer rounded-2xl border p-4 text-center space-y-1.5 transition duration-500 ${
+                  demoStep === 1 || demoStep === 3
+                    ? 'border-cyan-400 bg-cyan-500/20 shadow-[0_0_36px_rgba(34,211,238,0.28)] scale-[1.03]'
+                    : 'border-cyan-500/35 bg-gradient-to-b from-[#0d192e] to-[#091120] hover:-translate-y-1'
+                }`}
+              >
                 <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300">
                   <Cpu className="h-5 w-5 animate-pulse" />
                 </div>
-                <div className="text-xs font-bold text-cyan-200">DevBridge Relay</div>
-                <div className="text-[11px] text-slate-400">Auth + WSS + Live Logs</div>
+                <div className="text-xs font-bold text-cyan-200">2. DevBridge Relay</div>
+                <div className="text-[11px] text-slate-300">Safety Guard + Token Meter</div>
+                <div className="text-[10px] font-mono text-cyan-300">Supabase + SSE Logs</div>
               </div>
 
-              {/* Animated Beam 2 */}
-              <div className="hidden md:flex items-center justify-center">
-                <div className="relative h-1 w-full rounded-full bg-slate-800 overflow-hidden">
-                  <div className="animate-flow-packet-delay absolute top-1/2 -translate-y-1/2 h-2.5 w-3.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
+              {/* Animated Bidirectional Beam 2 */}
+              <div className="hidden md:flex flex-col items-center justify-center gap-2">
+                <span className="font-mono text-[10px] text-emerald-300/90">WSS Tunnel →</span>
+                <div className="relative h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div className="animate-flow-packet-delay absolute top-1/2 -translate-y-1/2 h-2.5 w-4 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.95)]" />
                 </div>
+                <div className="relative h-1 w-full rounded-full bg-slate-800/80 overflow-hidden">
+                  <div className="animate-flow-return absolute top-1/2 -translate-y-1/2 h-2 w-3 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
+                </div>
+                <span className="font-mono text-[10px] text-cyan-300/80">← Local Output</span>
               </div>
 
-              {/* Node 3 */}
-              <div className="rounded-2xl border border-emerald-500/35 bg-[#091716] p-4 text-center space-y-1.5 hover:-translate-y-1 transition duration-300">
+              {/* Node 3: Windows PC */}
+              <div
+                onClick={() => setDemoStep(2)}
+                className={`cursor-pointer rounded-2xl border p-4 text-center space-y-1.5 transition duration-500 ${
+                  demoStep === 2
+                    ? 'border-emerald-400 bg-emerald-500/20 shadow-[0_0_32px_rgba(52,211,153,0.28)] scale-[1.03]'
+                    : 'border-emerald-500/35 bg-[#091716] hover:-translate-y-1'
+                }`}
+              >
                 <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
-                  <Laptop className="h-5 w-5" />
+                  <Laptop className={`h-5 w-5 ${demoStep === 2 ? 'animate-pulse' : ''}`} />
                 </div>
-                <div className="text-xs font-bold text-white">Your Windows PC</div>
-                <div className="text-[11px] text-emerald-300/80">Executes locally &amp; replies</div>
+                <div className="text-xs font-bold text-white">3. Your Windows PC</div>
+                <div className="text-[11px] text-emerald-300">PowerShell Agent</div>
+                <div className="text-[10px] font-mono text-emerald-300/80">Executes Locally (11ms)</div>
               </div>
+            </div>
+
+            {/* Interactive Step Indicator Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-800/80">
+              {[
+                { idx: 0, title: '01 • AI Sends Prompt', desc: 'ChatGPT calls create_folder / run_command' },
+                { idx: 1, title: '02 • Auth & Safety Check', desc: 'Verifies key & checks Safety Guard' },
+                { idx: 2, title: '03 • PowerShell Executes', desc: 'Agent runs command on your local PC' },
+                { idx: 3, title: '04 • Live Stream + Tokens', desc: 'Updates Live Terminal & monthly tokens' },
+              ].map((s) => (
+                <button
+                  key={s.idx}
+                  type="button"
+                  onClick={() => setDemoStep(s.idx)}
+                  className={`text-left rounded-xl border p-3 transition ${
+                    demoStep === s.idx
+                      ? 'border-cyan-400/60 bg-cyan-500/10 text-white'
+                      : 'border-slate-800 bg-[#050812] text-slate-400 hover:border-slate-700'
+                  }`}
+                >
+                  <div className={`text-[11px] font-bold ${demoStep === s.idx ? 'text-cyan-300' : 'text-slate-300'}`}>{s.title}</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">{s.desc}</div>
+                </button>
+              ))}
             </div>
           </div>
 
