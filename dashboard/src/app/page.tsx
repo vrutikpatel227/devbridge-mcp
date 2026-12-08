@@ -365,9 +365,7 @@ export default function DevBridgeDashboard() {
         <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#050711]/85 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 shadow-lg shadow-cyan-500/25">
-                <Cpu className="h-5 w-5 text-white" />
-              </div>
+              <DevBridgeLogo />
               <div>
                 <span className="text-base font-bold tracking-tight text-white">DevBridge MCP</span>
                 <span className="ml-2 hidden sm:inline-flex items-center rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold text-cyan-300">
@@ -748,9 +746,7 @@ export default function DevBridgeDashboard() {
       <aside className="w-64 shrink-0 border-r border-slate-800/80 bg-[#080c18]/90 backdrop-blur-xl p-5 flex flex-col justify-between">
         <div>
           <div className="mb-8 flex items-center gap-3 px-1">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 shadow-lg shadow-cyan-500/25">
-              <Cpu className="h-5 w-5 text-white" />
-            </div>
+            <DevBridgeLogo />
             <div>
               <div className="text-sm font-bold tracking-tight text-white">DevBridge MCP</div>
               <div className="text-[11px] text-cyan-300/80 truncate max-w-[155px]">{userEmail}</div>
@@ -1404,6 +1400,28 @@ export default function DevBridgeDashboard() {
           </div>
         )}
       </main>
+    </div>
+  );
+}
+
+function DevBridgeLogo() {
+  return (
+    <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/35 bg-gradient-to-br from-[#0d162b] to-[#040711] shadow-[0_0_20px_rgba(34,211,238,0.22)]">
+      <svg viewBox="0 0 64 64" className="h-7 w-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="dbNeon" x1="10" y1="44" x2="54" y2="20" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#22d3ee" />
+            <stop offset="50%" stopColor="#34d399" />
+            <stop offset="100%" stopColor="#818cf8" />
+          </linearGradient>
+        </defs>
+        <path d="M12 42 C20 14, 44 14, 52 42" stroke="url(#dbNeon)" strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M23 36 L29 42 L23 48" stroke="#22d3ee" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1="33" y1="48" x2="42" y2="48" stroke="#34d399" strokeWidth="3.2" strokeLinecap="round" />
+        <circle cx="12" cy="42" r="4.2" fill="#22d3ee" />
+        <circle cx="52" cy="42" r="4.2" fill="#818cf8" />
+        <circle cx="32" cy="20" r="3.4" fill="#34d399" />
+      </svg>
     </div>
   );
 }
