@@ -115,6 +115,10 @@ export class DevBridgeServer {
     const server = http.createServer((req, res) => {
       void this.handleHttp(req, res);
     });
+    // Prevent 502/fetch-failed race conditions behind Render/Cloudflare load balancers
+    server.keepAliveTimeout = 65_000;
+    server.headersTimeout = 66_000;
+    server.requestTimeout = 120_000;
 
     const wss = new WebSocketServer({ noServer: true });
     server.on('upgrade', (req, socket, head) => {
@@ -897,8 +901,14 @@ export class DevBridgeServer {
       void transport.close();
       void mcp.close();
     });
-    await mcp.connect(transport);
-    await transport.handleRequest(req, res, parsedBody);
+    try {
+      await mcp.connect(transport);
+      await transport.handleRequest(req, res, parsedBody);
+    } catch (err) {
+      if (!res.headersSent) {
+        this.sendJson(res, 500, { error: err instanceof Error ? err.message : 'MCP transport error' });
+      }
+    }
   }
 
   private async startTunnel(): Promise<{ running: boolean; publicUrl: string | null; error?: string }> {
